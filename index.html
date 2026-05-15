@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MultiTransfer - Transfert d'Argent International</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ CSS COMPLET ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--primary:#0f62fe;--primary-dark:#0043ce;--primary-light:#e8f0fe;
+--secondary:#24a148;--accent:#f1c21b;--danger:#da1e28;
+--dark:#161616;--darker:#262626;
+--gray-10:#f4f4f4;--gray-20:#e0e0e0;--gray-30:#c6c6c6;
+--gray-40:#a8a8a8;--gray-50:#8d8d8d;--gray-60:#6f6f6f;
+--gray-70:#525252;--gray-80:#393939;--gray-90:#262626;
+--text:#161616;--text-secondary:#525252;
+--bg:#f4f4f4;--card:#fff;--border:#e0e0e0;
+--radius:8px;--shadow:0 1px 3px rgba(0,0,0,0.12);
+--transition:all 0.25s ease;
+--max-width:1200px;
+}
+body{
+font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden;
+-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale
+}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 24px}
+
+/* ===== NAVBAR ===== */
+.navbar{
+position:fixed;top:0;width:100%;z-index:1000;
+background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);
+border-bottom:1px solid var(--border);transition:var(--transition)
+}
+.navbar .container{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800;text-decoration:none;color:var(--dark);letter-spacing:-0.5px}
+.logo-icon{font-size:1.6rem}
+.logo-text{background:linear-gradient(135deg,#0f62fe,#0043ce);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:32px}
+.nav-links a{text-decoration:none;color:var(--text-secondary);font-weight:500;font-size:0.925rem;transition:color .3s;position:relative;padding:4px 0}
+.nav-links a:hover,.nav-links a.active{color:var(--primary)}
+.nav-links a.active::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:2px;background:var(--primary);border-radius:1px}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.user-badge{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;background:var(--primary-light);border-radius:20px;font-size:0.85rem;font-weight:600;color:var(--primary);cursor:pointer;transition:var(--transition)}
+.user-badge:hover{background:#d0e0ff}
+.user-avatar{width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700}
+.hamburger{display:none;font-size:1.5rem;background:none;border:none;cursor:pointer;padding:4px;color:var(--text)}
+
+/* ===== BUTTONS ===== */
+.btn{
+display:inline-flex;align-items:center;justify-content:center;gap:8px;
+padding:12px 28px;border-radius:var(--radius);font-weight:600;font-size:0.9rem;
+cursor:pointer;border:none;transition:var(--transition);text-decoration:none;
+letter-spacing:0.01em;line-height:1.2
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,98,254,0.3)}
+.btn-outline{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn-success{background:var(--secondary);color:#fff}
+.btn-success:hover{background:#1e8a3b;transform:translateY(-1px)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#b81922;transform:translateY(-1px)}
+.btn-lg{padding:14px 36px;font-size:1rem}
+.btn-sm{padding:8px 18px;font-size:0.825rem}
+.btn-full{width:100%}
+.btn-whatsapp{background:#25D366;color:#fff}
+.btn-whatsapp:hover{background:#20bd5a;transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,211,102,0.3)}
+.btn-ghost{background:transparent;color:var(--primary);padding:8px 16px}
+.btn-ghost:hover{background:var(--primary-light)}
+
+/* ===== HERO ===== */
+.hero{
+padding:140px 0 80px;
+background:linear-gradient(135deg,#0f62fe 0%,#002d9c 50%,#001d6c 100%);
+color:#fff;position:relative;overflow:hidden
+}
+.hero::before{content:'';position:absolute;top:-50%;right:-30%;width:800px;height:800px;background:radial-gradient(circle,rgba(255,255,255,0.05) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,0.03) 0%,transparent 70%);border-radius:50%}
+.hero-content{text-align:center;position:relative;z-index:1;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 18px;background:rgba(255,255,255,0.12);border-radius:20px;font-size:0.825rem;font-weight:600;margin-bottom:24px;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.1)}
+.hero h1{font-size:3.25rem;line-height:1.1;margin-bottom:20px;font-weight:800;letter-spacing:-1px}
+.hero .highlight-text{background:linear-gradient(45deg,#f1c21b,#ff6b6b,#f1c21b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;animation:gradientShift 3s ease infinite}
+@keyframes gradientShift{0%,100%{background-position:0% center}50%{background-position:100% center}}
+.hero-subtitle{font-size:1.15rem;opacity:0.85;margin-bottom:32px;line-height:1.6;font-weight:300}
+.hero-features{display:flex;justify-content:center;gap:32px;margin-bottom:36px;flex-wrap:wrap}
+.hero-feature{display:flex;align-items:center;gap:8px;font-size:0.9rem;opacity:0.9}
+.hero-feature .icon{font-size:1.2rem}
+
+/* ===== HERO SIMULATOR ===== */
+.hero-simulator{
+background:rgba(255,255,255,0.08);backdrop-filter:blur(16px);
+border-radius:16px;padding:28px;max-width:600px;margin:0 auto;
+border:1px solid rgba(255,255,255,0.15)
+}
+.sim-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-weight:600;font-size:0.95rem}
+.sim-badge{font-size:0.75rem;background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:12px;font-weight:500}
+.sim-row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.sim-field{flex:1;min-width:180px}
+.sim-field label{display:block;font-size:0.8rem;font-weight:500;opacity:0.7;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.sim-input{display:flex;border-radius:10px;overflow:hidden;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15)}
+.sim-input input,.sim-input select{
+background:transparent;border:none;padding:12px 14px;font-size:0.95rem;color:#fff;outline:none
+}
+.sim-input input{flex:1;min-width:60px}
+.sim-input input::placeholder{color:rgba(255,255,255,0.4)}
+.sim-input select option{color:initial;background:#2c2c2c}
+.sim-arrow{font-size:1.8rem;padding-bottom:10px;opacity:0.6;font-weight:300}
+.sim-info{margin-top:16px;font-size:0.9rem;opacity:0.85;min-height:24px;padding:12px;background:rgba(255,255,255,0.05);border-radius:8px}
+.sim-info .accent{color:var(--accent);-webkit-text-fill-color:var(--accent);font-weight:700}
+
+/* ===== SECTIONS ===== */
+.section{padding:80px 0}
+.section-alt{background:var(--card)}
+.section-header{text-align:center;margin-bottom:48px}
+.section-header h2{font-size:2rem;margin-bottom:8px;font-weight:700;letter-spacing:-0.5px}
+.section-header p{color:var(--text-secondary);font-size:1.05rem;max-width:600px;margin:0 auto}
+.section-tag{display:inline-block;padding:4px 14px;background:var(--primary-light);border-radius:16px;font-size:0.8rem;font-weight:600;color:var(--primary);margin-bottom:12px}
+
+/* ===== CALCULATOR ===== */
+.calculator-card{
+background:var(--card);border-radius:12px;padding:36px;
+max-width:720px;margin:0 auto;box-shadow:var(--shadow);border:1px solid var(--border)
+}
+.direction-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.direction-tab{
+padding:10px 18px;border-radius:8px;border:1px solid var(--border);
+background:var(--bg);cursor:pointer;font-weight:500;font-size:0.85rem;
+transition:var(--transition)
+}
+.direction-tab.active,.direction-tab:hover{
+background:var(--primary);color:#fff;border-color:var(--primary)
+}
+.calc-body{margin-bottom:20px}
+.calc-form-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.calc-field{flex:1;min-width:150px}
+.calc-field label{display:block;font-size:0.8rem;font-weight:600;margin-bottom:6px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.3px}
+.calc-field input,.calc-field select{
+width:100%;padding:12px 16px;border:1px solid var(--border);
+border-radius:8px;font-size:0.95rem;outline:none;transition:border-color .3s;background:var(--card);color:var(--text)
+}
+.calc-field input:focus,.calc-field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+
+.calc-result{display:none;margin-top:24px}
+.calc-success{padding:24px;background:#f0fdf4;border-radius:12px;border:1px solid #bbf7d0}
+.calc-flow{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:20px;flex-wrap:wrap}
+.calc-box{text-align:center;min-width:130px}
+.calc-box .amount{font-size:1.6rem;font-weight:700;color:var(--dark)}
+.calc-box .currency{font-size:0.85rem;color:var(--text-secondary);margin-top:2px}
+.calc-arrow{font-size:2rem;color:var(--primary);opacity:0.6}
+.calc-details{background:var(--bg);border-radius:8px;padding:16px}
+.detail-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.9rem}
+.detail-row:last-child{border-bottom:none}
+.detail-row .label{color:var(--text-secondary)}
+.detail-row .value{font-weight:600}
+.detail-row .value.highlight{color:var(--primary)}
+.detail-row .value.green{color:var(--secondary)}
+
+/* ===== RATES ===== */
+.rates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.rate-card{
+background:var(--card);padding:20px;border-radius:10px;
+text-align:center;box-shadow:var(--shadow);transition:var(--transition);
+border:1px solid var(--border)
+}
+.rate-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.rate-card .flag{font-size:2rem;margin-bottom:8px}
+.rate-card .code{font-size:1.15rem;font-weight:700;color:var(--primary);margin-bottom:2px}
+.rate-card .rate-value{font-size:1rem;color:var(--text);margin:4px 0;font-weight:600;font-family:'Inter',monospace}
+.rate-card .rate-name{font-size:0.78rem;color:var(--text-secondary)}
+.loading-spinner{text-align:center;font-size:1.1rem;color:var(--text-secondary);padding:40px}
+
+/* ===== REGIONS ===== */
+.regions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.region-card{
+background:var(--card);padding:32px;border-radius:12px;
+box-shadow:var(--shadow);border:1px solid var(--border);transition:var(--transition)
+}
+.region-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.06)}
+.region-icon{font-size:2.5rem;margin-bottom:12px}
+.region-card h3{font-size:1.2rem;margin-bottom:6px;font-weight:700}
+.region-card .region-desc{color:var(--text-secondary);font-size:0.9rem;margin-bottom:12px}
+.region-card ul{list-style:none}
+.region-card ul li{padding:4px 0;font-size:0.88rem;color:var(--text);display:flex;align-items:center;gap:6px}
+.region-card ul li::before{content:'▸';color:var(--primary);font-weight:700}
+
+/* ===== AUTH MODAL ===== */
+.modal-overlay{
+display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.4);z-index:2000;align-items:center;justify-content:center;
+backdrop-filter:blur(6px)
+}
+.modal-overlay.active{display:flex}
+.modal{
+background:var(--card);border-radius:16px;padding:40px;
+width:92%;max-width:480px;position:relative;max-height:92vh;overflow-y:auto;
+box-shadow:0 25px 80px rgba(0,0,0,0.2);animation:modalIn .35s ease
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.96) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{
+position:absolute;top:18px;right:20px;font-size:1.5rem;
+background:none;border:none;cursor:pointer;color:var(--gray-50);transition:color .3s;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%
+}
+.modal-close:hover{color:var(--text);background:var(--gray-10)}
+.modal-logo{text-align:center;font-size:2.5rem;margin-bottom:8px}
+.modal h2{text-align:center;margin-bottom:4px;font-size:1.4rem}
+.modal .modal-subtitle{text-align:center;color:var(--text-secondary);font-size:0.9rem;margin-bottom:28px}
+.auth-tabs{display:flex;margin-bottom:28px;border-bottom:2px solid var(--border);gap:0}
+.auth-tab{flex:1;padding:12px;text-align:center;font-weight:600;cursor:pointer;color:var(--text-secondary);border-bottom:2px solid transparent;margin-bottom:-2px;transition:var(--transition);background:none;border-top:none;border-left:none;border-right:none;font-size:0.95rem}
+.auth-tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.auth-form{display:none}
+.auth-form.active{display:block}
+.form-section-title{font-size:0.85rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;margin-top:20px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.form-section-title:first-child{margin-top:0}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px;color:var(--text-secondary)}
+.form-group input,.form-group select,.form-group textarea{
+width:100%;padding:12px 16px;border:1px solid var(--border);
+border-radius:8px;font-size:0.92rem;outline:none;transition:border-color .3s;background:var(--card);color:var(--text);font-family:'Inter',sans-serif
+}
+.form-group textarea{resize:vertical;min-height:60px}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.form-group .helper-text{font-size:0.78rem;color:var(--text-secondary);margin-top:4px}
+.form-row{display:flex;gap:14px;flex-wrap:wrap}
+.form-row .form-group{flex:1;min-width:140px}
+.form-footer{text-align:center;margin-top:20px;font-size:0.88rem;color:var(--text-secondary)}
+.form-footer a{color:var(--primary);text-decoration:none;font-weight:600;cursor:pointer}
+.form-footer a:hover{text-decoration:underline}
+.form-error{color:var(--danger);font-size:0.85rem;margin-top:6px;display:none;padding:8px 12px;background:#fff5f5;border-radius:6px;border:1px solid #fecaca}
+
+/* ===== DASHBOARD ===== */
+.dashboard{display:none;padding:100px 0 60px}
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:16px}
+.dash-header h2{font-size:1.5rem;font-weight:700}
+.dash-user-info{display:flex;align-items:center;gap:10px}
+
+.card{background:var(--card);border-radius:12px;padding:28px;margin-bottom:24px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.card-title{font-size:1.05rem;font-weight:700;margin-bottom:20px;color:var(--text);display:flex;align-items:center;gap:8px}
+
+.wallet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.wallet-item{background:var(--gray-10);padding:16px;border-radius:8px;text-align:center;border:1px solid transparent;transition:var(--transition)}
+.wallet-item:hover{border-color:var(--primary);background:var(--primary-light)}
+.wallet-item .curr{font-size:1rem;font-weight:600;color:var(--text-secondary)}
+.wallet-item .bal{font-size:1.4rem;font-weight:700;color:var(--primary);margin-top:4px}
+.wallet-item .bal.zero{color:var(--gray-40)}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:0.88rem}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:var(--gray-10);font-weight:600;color:var(--text-secondary);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.4px}
+tr:hover td{background:var(--gray-10)}
+.status-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:600}
+.status-pending{background:#fff8e1;color:#f57c00}
+.status-processing{background:#e3f2fd;color:#1565c0}
+.status-completed{background:#e8f5e9;color:#2e7d32}
+.status-failed{background:#fce4ec;color:#c62828}
+
+/* ===== TOAST ===== */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:5000;display:flex;flex-direction:column;gap:8px;max-width:400px}
+.toast{
+display:flex;align-items:center;gap:10px;padding:14px 20px;
+border-radius:10px;color:#fff;font-weight:500;font-size:0.9rem;
+opacity:0;transform:translateY(20px);transition:all .4s ease;
+box-shadow:0 8px 24px rgba(0,0,0,0.15);position:relative;overflow:hidden
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.success{background:var(--secondary)}
+.toast.error{background:var(--danger)}
+.toast.info{background:var(--primary)}
+.toast .toast-icon{font-size:1.2rem}
+.toast .toast-close{margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.8);cursor:pointer;font-size:1.1rem;padding:0 4px}
+.toast .toast-progress{position:absolute;bottom:0;left:0;height:3px;background:rgba(255,255,255,0.3);animation:toastProgress 5s linear}
+@keyframes toastProgress{from{width:100%}to{width:0%}}
+
+/* ===== ADMIN ===== */
+.admin-panel{display:none;padding:100px 0 60px}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.admin-stat-card{background:var(--card);border-radius:12px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.admin-stat-card .stat-value{font-size:2rem;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.admin-stat-card .stat-label{font-size:0.85rem;color:var(--text-secondary);margin-top:6px}
+.pending-card{background:var(--card);border-radius:12px;padding:20px;margin-bottom:12px;box-shadow:var(--shadow);border-left:4px solid var(--accent);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pending-card .p-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.pending-card .p-id{font-weight:600;font-size:0.82rem;color:var(--text-secondary);font-family:monospace}
+.pending-card .p-details{font-size:0.88rem;margin-bottom:12px}
+.pending-card .p-details div{margin-bottom:4px}
+.pending-card .p-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== FOOTER ===== */
+footer{
+background:var(--darker);color:rgba(255,255,255,0.6);padding:40px 0 32px;
+text-align:center;font-size:0.88rem
+}
+footer .footer-brand{font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:6px}
+footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+.hero h1{font-size:2rem}
+.hero{padding:120px 0 50px}
+.nav-links,.nav-actions .btn-outline,.nav-actions .btn-primary{display:none}
+.hamburger{display:block}
+.nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;width:100%;background:var(--card);padding:20px 24px;box-shadow:0 8px 24px rgba(0,0,0,0.1);gap:16px;border-bottom:1px solid var(--border)}
+.sim-row{flex-direction:column}
+.sim-arrow{transform:rotate(90deg);padding:0}
+.calc-form-row{flex-direction:column}
+.direction-tabs{justify-content:center}
+.rates-grid{grid-template-columns:repeat(2,1fr)}
+.hero-features{flex-direction:column;align-items:center;gap:12px}
+.form-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="container">
+<a href="#" class="logo" onclick="scrollToTop()"><span class="logo-icon">🌍</span><span class="logo-text">MultiTransfer</span></a>
+<div class="nav-links" id="navLinks">
+<a href="#accueil" class="active" onclick="closeMobileMenu()">Accueil</a>
+<a href="#calculateur" onclick="closeMobileMenu()">Calculateur</a>
+<a href="#tarifs" onclick="closeMobileMenu()">Taux</a>
+<a href="#pays" onclick="closeMobileMenu()">Destinations</a>
+</div>
+<div class="nav-actions" id="navActions">
+<button class="btn btn-outline btn-sm" onclick="openModal('login')">Connexion</button>
+<button class="btn btn-primary btn-sm" onclick="openModal('register')">S'inscrire</button>
+<div class="user-badge" id="userBadge" style="display:none" onclick="showDashboard()">
+<div class="user-avatar" id="userAvatar">U</div>
+<span id="userName">Utilisateur</span>
+</div>
+<button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">☰</button>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="accueil" class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="hero-badge">🌍 Transferts internationaux sécurisés</div>
+<h1>Envoyez de l'argent en <span class="highlight-text">Afrique, Turquie & Europe</span></h1>
+<p class="hero-subtitle">Transferts multi-devises • Taux compétitifs • Accompagnement WhatsApp personnalisé</p>
+<div class="hero-features">
+<div class="hero-feature"><span class="icon">✅</span> Inscription gratuite</div>
+<div class="hero-feature"><span class="icon">💬</span> Support WhatsApp dédié</div>
+<div class="hero-feature"><span class="icon">🔒</span> Transactions sécurisées</div>
+<div class="hero-feature"><span class="icon">🌍</span> +20 pays</div>
+</div>
+
+<div class="hero-simulator">
+<div class="sim-header"><span>💱 Simulateur de transfert</span><span class="sim-badge">Sans engagement</span></div>
+<div class="sim-body">
+<div class="sim-row">
+<div class="sim-field">
+<label>J'envoie</label>
+<div class="sim-input">
+<input type="number" id="heroAmount" value="1000" min="1" oninput="heroSimulate()">
+<select id="heroFrom" onchange="heroSimulate()">
+<option value="EUR">🇪🇺 EUR</option>
+<option value="TRY">🇹🇷 TRY</option>
+<option value="XOF">🌍 XOF</option>
+<option value="NGN">🇳🇬 NGN</option>
+<option value="KES">🇰🇪 KES</option>
+<option value="GHS">🇬🇭 GHS</option>
+</select>
+</div>
+</div>
+<div class="sim-arrow">→</div>
+<div class="sim-field">
+<label>Le bénéficiaire reçoit</label>
+<div class="sim-input">
+<input type="text" id="heroResult" readonly placeholder="Résultat">
+<select id="heroTo" onchange="heroSimulate()">
+<option value="XOF">🌍 XOF</option>
+<option value="EUR">🇪🇺 EUR</option>
+<option value="TRY">🇹🇷 TRY</option>
+<option value="NGN">🇳🇬 NGN</option>
+<option value="KES">🇰🇪 KES</option>
+<option value="GHS">🇬🇭 GHS</option>
+<option value="MAD">🇲🇦 MAD</option>
+<option value="ZAR">🇿🇦 ZAR</option>
+</select>
+</div>
+</div>
+</div>
+<div class="sim-info" id="heroSimInfo"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CALCULATEUR -->
+<section id="calculateur" class="section section-alt">
+<div class="container">
+<div class="section-header">
+<span class="section-tag">Calculateur</span>
+<h2>Calculez votre transfert</h2>
+<p>Toutes les directions : Turquie, Afrique, Europe</p>
+</div>
+<div class="calculator-card">
+<div class="direction-tabs" id="directionTabs">
+<button class="direction-tab active" data-from="EUR" data-to="XOF">🇪🇺 → 🌍</button>
+<button class="direction-tab" data-from="XOF" data-to="EUR">🌍 → 🇪🇺</button>
+<button class="direction-tab" data-from="EUR" data-to="TRY">🇪🇺 → 🇹🇷</button>
+<button class="direction-tab" data-from="TRY" data-to="EUR">🇹🇷 → 🇪🇺</button>
+<button class="direction-tab" data-from="TRY" data-to="XOF">🇹🇷 → 🌍</button>
+<button class="direction-tab" data-from="XOF" data-to="TRY">🌍 → 🇹🇷</button>
+</div>
+<div class="calc-body">
+<div class="calc-form-row">
+<div class="calc-field">
+<label>Montant</label>
+<input type="number" id="calcAmount" value="1000" min="1">
+</div>
+<div class="calc-field">
+<label>Devise source</label>
+<select id="calcFrom"></select>
+</div>
+<div class="calc-field">
+<label>Devise destination</label>
+<select id="calcTo"></select>
+</div>
+</div>
+<button class="btn btn-primary btn-lg btn-full" onclick="calculateFull()">💱 Calculer le transfert</button>
+</div>
+<div class="calc-result" id="calcResult"></div>
+</div>
+</div>
+</section>
+
+<!-- TAUX -->
+<section id="tarifs" class="section">
+<div class="container">
+<div class="section-header">
+<span class="section-tag">Taux en direct</span>
+<h2>Taux de change</h2>
+<p>Mis à jour quotidiennement — Base 1 EUR</p>
+</div>
+<div class="rates-grid" id="ratesGrid">
+<div class="loading-spinner">⏳ Chargement des taux...</div>
+</div>
+<p style="text-align:center;margin-top:16px;font-size:0.8rem;color:var(--text-secondary)">Taux fournis par ExchangeRate-API</p>
+</div>
+</section>
+
+<!-- PAYS -->
+<section id="pays" class="section section-alt">
+<div class="container">
+<div class="section-header">
+<span class="section-tag">Destinations</span>
+<h2>Pays et régions supportés</h2>
+<p>+15 pays africains • Turquie • Union Européenne</p>
+</div>
+<div class="regions-grid">
+<div class="region-card">
+<div class="region-icon">🇹🇷</div>
+<h3>Turquie</h3>
+<p class="region-desc">Livre Turque (TRY)</p>
+<ul>
+<li>Istanbul • Ankara • Izmir</li>
+<li>Antalya • Bursa • Adana</li>
+</ul>
+</div>
+<div class="region-card">
+<div class="region-icon">🌍</div>
+<h3>Afrique de l'Ouest</h3>
+<p class="region-desc">Franc CFA (XOF) • Naira (NGN) • Cedi (GHS)</p>
+<ul>
+<li>Côte d'Ivoire • Sénégal • Bénin</li>
+<li>Mali • Niger • Burkina Faso</li>
+<li>Togo • Nigeria • Ghana</li>
+</ul>
+</div>
+<div class="region-card">
+<div class="region-icon">🌍</div>
+<h3>Afrique Centrale & Est</h3>
+<p class="region-desc">Franc CFA (XAF) • Shilling (KES) • Rand (ZAR)</p>
+<ul>
+<li>Cameroun • Gabon • Congo</li>
+<li>Kenya • Afrique du Sud</li>
+</ul>
+</div>
+<div class="region-card">
+<div class="region-icon">🌍</div>
+<h3>Afrique du Nord</h3>
+<p class="region-desc">Dirham (MAD) • Dinar (TND/DZD)</p>
+<ul>
+<li>Maroc • Tunisie • Algérie</li>
+</ul>
+</div>
+<div class="region-card">
+<div class="region-icon">🇪🇺</div>
+<h3>Union Européenne</h3>
+<p class="region-desc">Euro (EUR)</p>
+<ul>
+<li>France • Allemagne • Italie</li>
+<li>Espagne • Belgique • Pays-Bas</li>
+<li>Portugal • Grèce • Et toute la zone euro</li>
+</ul>
+</div>
+<div class="region-card">
+<div class="region-icon">💳</div>
+<h3>Méthodes de réception</h3>
+<p class="region-desc">Mobile Money • Virement bancaire • Retrait cash</p>
+<ul>
+<li>MTN Mobile Money (17 pays)</li>
+<li>Orange Money (12 pays)</li>
+<li>M-Pesa (Kenya)</li>
+<li>Virement bancaire SEPA/IBAN</li>
+<li>Retrait cash (partenaires locaux)</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MODAL AUTH -->
+<div class="modal-overlay" id="authModal">
+<div class="modal">
+<button class="modal-close" onclick="closeModal()">✕</button>
+<div class="modal-logo">🌍</div>
+<h2>MultiTransfer</h2>
+<p class="modal-subtitle">Plateforme de transfert d'argent international</p>
+<div class="auth-tabs">
+<button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Connexion</button>
+<button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Inscription</button>
+</div>
+
+<!-- LOGIN -->
+<form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="loginEmail" required placeholder="exemple@email.com">
+</div>
+<div class="form-group">
+<label>Mot de passe</label>
+<input type="password" id="loginPassword" required placeholder="••••••••">
+</div>
+<div class="form-error" id="loginError"></div>
+<button type="submit" class="btn btn-primary btn-full">Se connecter</button>
+<p class="form-footer">Pas encore de compte ? <a onclick="switchAuthTab('register')">S'inscrire</a></p>
+</form>
+
+<!-- REGISTER -->
+<form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+<div class="form-section-title">👤 Informations personnelles</div>
+<div class="form-group">
+<label>Nom complet</label>
+<input type="text" id="regName" required placeholder="Nom et prénom">
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="regEmail" required placeholder="exemple@email.com">
+</div>
+<div class="form-group">
+<label>Téléphone</label>
+<input type="tel" id="regPhone" required placeholder="+33 6 XX XX XX XX">
+</div>
+</div>
+
+<div class="form-section-title">📍 Adresse de l'expéditeur</div>
+<div class="form-row">
+<div class="form-group">
+<label>Pays de résidence</label>
+<select id="regCountry">
+<option value="TR">🇹🇷 Turquie</option>
+<option value="FR">🇫🇷 France</option>
+<option value="DE">🇩🇪 Allemagne</option>
+<option value="IT">🇮🇹 Italie</option>
+<option value="ES">🇪🇸 Espagne</option>
+<option value="BE">🇧🇪 Belgique</option>
+<option value="NL">🇳🇱 Pays-Bas</option>
+<option value="CI">🇨🇮 Côte d'Ivoire</option>
+<option value="SN">🇸🇳 Sénégal</option>
+<option value="CM">🇨🇲 Cameroun</option>
+<option value="NG">🇳🇬 Nigeria</option>
+<option value="KE">🇰🇪 Kenya</option>
+<option value="MA">🇲🇦 Maroc</option>
+<option value="TN">🇹🇳 Tunisie</option>
+<option value="DZ">🇩🇿 Algérie</option>
+<option value="ZA">🇿🇦 Afrique du Sud</option>
+<option value="GH">🇬🇭 Ghana</option>
+<option value="Other">🌍 Autre</option>
+</select>
+</div>
+<div class="form-group">
+<label>Ville</label>
+<input type="text" id="regCity" required placeholder="Votre ville">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Adresse</label>
+<input type="text" id="regAddress" required placeholder="Numéro, rue, quartier">
+</div>
+<div class="form-group">
+<label>Code postal</label>
+<input type="text" id="regZip" required placeholder="Code postal">
+</div>
+</div>
+<div class="form-group">
+<label>Pièce d'identité (type et numéro)</label>
+<input type="text" id="regID" required placeholder="Ex: CNI 123456789 / Passeport AB123456">
+<small class="helper-text">CNI, Passeport ou Permis de conduire</small>
+</div>
+
+<div class="form-section-title">🔐 Sécurité</div>
+<div class="form-group">
+<label>Mot de passe</label>
+<input type="password" id="regPassword" required minlength="6" placeholder="Minimum 6 caractères">
+</div>
+<div class="form-group">
+<label>Confirmer le mot de passe</label>
+<input type="password" id="regPasswordConfirm" required placeholder="Répétez le mot de passe">
+</div>
+
+<div class="form-group" style="margin-top:8px">
+<label style="display:flex;align-items:flex-start;gap:10px;font-size:0.85rem;font-weight:400;cursor:pointer">
+<input type="checkbox" id="regTerms" required style="width:auto;margin-top:3px">
+J'accepte les <a href="#" onclick="alert('CGV disponibles sur demande')" style="color:var(--primary)">conditions générales</a> et la politique de confidentialité
+</label>
+</div>
+
+<div class="form-error" id="registerError"></div>
+<button type="submit" class="btn btn-primary btn-full">Créer mon compte</button>
+<p class="form-footer">Déjà inscrit ? <a onclick="switchAuthTab('login')">Se connecter</a></p>
+</form>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+<div class="container">
+<div class="dash-header">
+<div>
+<h2>📊 Tableau de bord</h2>
+<p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px">Gérez vos transferts en toute simplicité</p>
+</div>
+<div class="dash-user-info">
+<span id="dashUserName" style="font-weight:600">Utilisateur</span>
+<button class="btn btn-outline btn-sm" onclick="depositDemo()">💰 Dépôt test</button>
+<button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">💼 Mon portefeuille</div>
+<div class="wallet-grid" id="walletGrid">
+<div class="loading-spinner" style="padding:20px">⏳ Chargement...</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">📤 Nouveau transfert</div>
+<form id="transferForm" onsubmit="handleTransfer(event)">
+<div class="form-section-title" style="margin-top:0">🗺 Expéditeur (vous)</div>
+<div class="form-row">
+<div class="form-group">
+<label>Nom complet</label>
+<input type="text" id="sendSenderName" required>
+</div>
+<div class="form-group">
+<label>Téléphone</label>
+<input type="tel" id="sendSenderPhone" required>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="sendSenderEmail" required>
+</div>
+<div class="form-group">
+<label>Pièce d'identité</label>
+<input type="text" id="sendSenderID" required placeholder="CNI/Passeport N°">
+</div>
+</div>
+
+<div class="form-section-title">🎯 Bénéficiaire</div>
+<div class="form-row">
+<div class="form-group">
+<label>Nom complet du bénéficiaire</label>
+<input type="text" id="sendRecipient" required placeholder="Nom et prénom">
+</div>
+<div class="form-group">
+<label>Téléphone du bénéficiaire</label>
+<input type="tel" id="sendPhone" required placeholder="+225 01 XX XX XX XX">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Email du bénéficiaire (optionnel)</label>
+<input type="email" id="sendBenefEmail" placeholder="email@exemple.com">
+</div>
+<div class="form-group">
+<label>Pièce d'identité du bénéficiaire</label>
+<input type="text" id="sendBenefID" placeholder="CNI/Passeport N°">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Pays du bénéficiaire</label>
+<select id="sendCountry">
+<option value="CI">🇨🇮 Côte d'Ivoire</option>
+<option value="SN">🇸🇳 Sénégal</option>
+<option value="BJ">🇧🇯 Bénin</option>
+<option value="ML">🇲🇱 Mali</option>
+<option value="NE">🇳🇪 Niger</option>
+<option value="BF">🇧🇫 Burkina Faso</option>
+<option value="TG">🇹🇬 Togo</option>
+<option value="CM">🇨🇲 Cameroun</option>
+<option value="KE">🇰🇪 Kenya</option>
+<option value="NG">🇳🇬 Nigeria</option>
+<option value="GH">🇬🇭 Ghana</option>
+<option value="MA">🇲🇦 Maroc</option>
+<option value="TN">🇹🇳 Tunisie</option>
+<option value="DZ">🇩🇿 Algérie</option>
+<option value="ZA">🇿🇦 Afrique du Sud</option>
+<option value="TR">🇹🇷 Turquie</option>
+<option value="FR">🇫🇷 France</option>
+<option value="DE">🇩🇪 Allemagne</option>
+<option value="IT">🇮🇹 Italie</option>
+<option value="ES">🇪🇸 Espagne</option>
+<option value="BE">🇧🇪 Belgique</option>
+<option value="NL">🇳🇱 Pays-Bas</option>
+</select>
+</div>
+<div class="form-group">
+<label>Ville du bénéficiaire</label>
+<input type="text" id="sendBenefCity" required placeholder="Ville">
+</div>
+</div>
+<div class="form-group">
+<label>Adresse complète du bénéficiaire</label>
+<input type="text" id="sendBenefAddress" required placeholder="Numéro, rue, quartier, code postal">
+</div>
+
+<div class="form-section-title">💳 Coordonnées bancaires du bénéficiaire</div>
+<div class="form-row">
+<div class="form-group" style="flex:1.5">
+<label>Nom de la banque</label>
+<input type="text" id="sendBank" placeholder="Ex: Société Générale, Ecobank, Orange Bank...">
+</div>
+<div class="form-group" style="flex:2">
+<label>IBAN / Numéro de compte bancaire</label>
+<input type="text" id="sendBankAccount" placeholder="Ex: FR76 3000 4001 0500 0000 0000 079">
+<small class="helper-text">IBAN complet pour virement international</small>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Code SWIFT/BIC (optionnel)</label>
+<input type="text" id="sendSwift" placeholder="Ex: SOGEFRPP">
+<small class="helper-text">Accélère le virement</small>
+</div>
+<div class="form-group">
+<label>Nom du titulaire du compte (si différent)</label>
+<input type="text" id="sendAccountHolder" placeholder="Nom sur le compte bancaire">
+</div>
+</div>
+
+<div class="form-section-title">💵 Détails du transfert</div>
+<div class="form-row">
+<div class="form-group">
+<label>Montant à envoyer</label>
+<input type="number" id="sendAmount" required min="1" step="10" placeholder="Ex: 500">
+</div>
+<div class="form-group">
+<label>Devise source</label>
+<select id="sendFrom">
+<option value="EUR">🇪🇺 EUR - Euro</option>
+<option value="TRY">🇹🇷 TRY - Livre Turque</option>
+<option value="XOF">🌍 XOF - Franc CFA</option>
+<option value="NGN">🇳🇬 NGN - Naira</option>
+<option value="KES">🇰🇪 KES - Shilling Kenya</option>
+<option value="GHS">🇬🇭 GHS - Cedi</option>
+</select>
+</div>
+<div class="form-group">
+<label>Devise de réception</label>
+<select id="sendTo">
+<option value="XOF">🌍 XOF - Franc CFA</option>
+<option value="EUR">🇪🇺 EUR - Euro</option>
+<option value="TRY">🇹🇷 TRY - Livre Turque</option>
+<option value="NGN">🇳🇬 NGN - Naira</option>
+<option value="KES">🇰🇪 KES - Shilling Kenya</option>
+<option value="GHS">🇬🇭 GHS - Cedi</option>
+</select>
+</div>
+</div>
+
+<div class="form-section-title">📝 Récapitulatif</div>
+<div id="sendPreview" style="background:var(--gray-10);border-radius:10px;padding:20px;margin-bottom:16px;display:none"></div>
+
+<button type="submit" class="btn btn-success btn-lg btn-full" id="submitTransferBtn">
+📤 Envoyer la demande de transfert
+</button>
+</form>
+</div>
+
+<div class="card">
+<div class="card-title">📜 Historique des transferts</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Date</th><th>Réf.</th><th>Direction</th><th>Montant</th><th>Bénéficiaire</th><th>Pays</th><th>Statut</th></tr></thead>
+<tbody id="historyBody">
+<tr><td colspan="7" style="text-align:center;color:var(--text-secondary);padding:30px">Aucun transfert pour le moment</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+<div class="container">
+<div class="dash-header">
+<div>
+<h2>🔐 Administration MultiTransfer</h2>
+<p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px">Gestion des transactions et revenus</p>
+</div>
+<div class="dash-user-info">
+<span id="adminGreeting" style="font-weight:600">Admin</span>
+<button class="btn btn-ghost btn-sm" onclick="logout()">Déconnexion</button>
+</div>
+</div>
+
+<div class="admin-stats" id="adminStats">
+<div class="admin-stat-card">
+<div class="stat-value" id="statTotal">0</div>
+<div class="stat-label">Transactions totales</div>
+</div>
+<div class="admin-stat-card">
+<div class="stat-value" id="statPending">0</div>
+<div class="stat-label">En attente de traitement</div>
+</div>
+<div class="admin-stat-card">
+<div class="stat-value" id="statRevenue">0,00 €</div>
+<div class="stat-label">💰 Revenu (5%) cumulé</div>
+</div>
+<div class="admin-stat-card">
+<div class="stat-value" id="statUsers">0</div>
+<div class="stat-label">Clients inscrits</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">📱 Configuration WhatsApp</div>
+<div class="form-row">
+<div class="form-group" style="flex:2">
+<label>TON numéro WhatsApp (avec indicatif)</label>
+<input type="text" id="adminWhatsApp" value="+905XXXXXXXXX" placeholder="+905XXXXXXXXX">
+<small class="helper-text">C'est sur ce numéro que tu recevras les demandes de transfert</small>
+</div>
+<div class="form-group" style="flex:1">
+<label>Langue du message</label>
+<select id="whatsappLang">
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇬🇧 English</option>
+<option value="ar">🇸🇦 العربية</option>
+</select>
+</div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-primary" onclick="saveAdminSettings()">💾 Sauvegarder</button>
+<button class="btn btn-whatsapp" onclick="testWhatsApp()">🔍 Tester la réception WhatsApp</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">📋 Transactions en attente</div>
+<div id="pendingTransfers">
+<div class="loading-spinner">⏳ Chargement...</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-brand">🌍 MultiTransfer</div>
+<p style="margin-bottom:6px">Transfert d'argent international — Turquie • Afrique • Union Européenne</p>
+<p style="font-size:0.8rem">Application de démonstration · Transactions traitées manuellement via WhatsApp</p>
+</div>
+</footer>
+
+<script>
+// ============ CONFIGURATION ============
+const CONFIG = {
+  feePercent: 5, // 5% invisibles pour toi uniquement
+  apiBase: 'https://open.er-api.com/v6/latest',
+  adminEmail: 'admin@multitransfer.com',
+  adminPassword: 'Admin@123456',
+  adminWhatsAppDefault: '+905395856977', // ← REMPLACE PAR TON VRAI NUMÉRO WHATSAPP ICI
+  africanCurrencies: ['XOF','XAF','NGN','KES','GHS','MAD','ZAR','EGP','TND','DZD'],
+  majorCurrencies: ['EUR','TRY','USD','GBP'],
+  currencyNames: {
+    EUR:'Euro',TRY:'Livre Turque',USD:'Dollar US',GBP:'Livre Sterling',
+    XOF:'Franc CFA (UEMOA)',XAF:'Franc CFA (CEMAC)',NGN:'Naira Nigérian',
+    KES:'Shilling Kenyan',GHS:'Cedi Ghannéen',MAD:'Dirham Marocain',
+    ZAR:'Rand Sud-Africain',EGP:'Livre Égyptienne',TND:'Dinar Tunisien',
+    DZD:'Dinar Algérien'
+  },
+  currencyFlags: {
+    EUR:'🇪🇺',TRY:'🇹🇷',USD:'🇺🇸',GBP:'🇬🇧',XOF:'🌍',XAF:'🌍',NGN:'🇳🇬',
+    KES:'🇰🇪',GHS:'🇬🇭',MAD:'🇲🇦',ZAR:'🇿🇦',EGP:'🇪🇬',TND:'🇹🇳',DZD:'🇩🇿'
+  }
+};
+
+// ============ STATE ============
+let state = {
+  rates: null,
+  user: null,
+  transfers: [],
+  users: [],
+  adminSettings: {
+    whatsapp: CONFIG.adminWhatsAppDefault,
+    lang: 'fr'
+  }
+};
+
+// ============ SAFE TEXT ============
+function safeText(str) {
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded', async function() {
+  populateCurrencySelects();
+  setupDirectionTabs();
+  await fetchRates();
+  heroSimulate();
+  
+  // Restaurer session
+  const saved = localStorage.getItem('mt_session');
+  if (saved) {
+    try {
+      const data = JSON.parse(atob(saved));
+      if (data.checksum === btoa(JSON.stringify(data.user || '') + '|' + JSON.stringify(data.transfers || ''))) {
+        state.user = data.user;
+        state.transfers = data.transfers || [];
+        updateAuthUI();
+        if (state.user && state.user.role === 'admin') {
+          document.getElementById('adminPanel').style.display = 'block';
+          updateAdminPanel();
+        } else if (state.user) {
+          document.getElementById('dashboard').style.display = 'block';
+          updateDashboard();
+        }
+      } else {
+        localStorage.removeItem('mt_session');
+      }
+    } catch(e) {
+      localStorage.removeItem('mt_session');
+    }
+  }
+  
+  // Charger utilisateurs
+  const usersRaw = localStorage.getItem('mt_users');
+  if (usersRaw) {
+    try { state.users = JSON.parse(atob(usersRaw)); } catch(e) { state.users = []; }
+  }
+  
+  // Charger settings admin
+  const settingsRaw = localStorage.getItem('mt_admin_settings');
+  if (settingsRaw) {
+    try { 
+      state.adminSettings = JSON.parse(atob(settingsRaw)); 
+      document.getElementById('adminWhatsApp').value = state.adminSettings.whatsapp;
+      document.getElementById('whatsappLang').value = state.adminSettings.lang;
+    } catch(e) {}
+  }
+});
+
+// ============ CURRENCY SELECTS ============
+function populateCurrencySelects() {
+  const allCurrencies = [...CONFIG.majorCurrencies, ...CONFIG.africanCurrencies];
+  ['calcFrom','calcTo'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = allCurrencies.map(c => 
+      `<option value="${c}">${CONFIG.currencyFlags[c]||'💱'} ${c} — ${CONFIG.currencyNames[c]||c}</option>`
+    ).join('');
+  });
+  document.getElementById('calcFrom').value = 'EUR';
+  document.getElementById('calcTo').value = 'XOF';
+}
+
+function setupDirectionTabs() {
+  document.querySelectorAll('.direction-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.direction-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      document.getElementById('calcFrom').value = this.dataset.from;
+      document.getElementById('calcTo').value = this.dataset.to;
+      calculateFull();
+    });
+  });
+}
+
+// ============ RATES ============
+async function fetchRates() {
+  try {
+    const resp = await fetch(`${CONFIG.apiBase}/EUR`);
+    const data = await resp.json();
+    if (data.result === 'success') {
+      state.rates = data.rates;
+      if (!state.rates.TRY) state.rates.TRY = 35.5;
+      renderRates();
+      return;
+    }
+  } catch(e) {}
+  
+  state.rates = {
+    EUR:1, TRY:35.5, USD:1.08, GBP:0.85,
+    XOF:655.96, XAF:655.96, NGN:1700, KES:145, GHS:14.5,
+    MAD:10.8, ZAR:20.5, EGP:33.5, TND:3.4, DZD:145
+  };
+  renderRates();
+}
+
+function renderRates() {
+  const grid = document.getElementById('ratesGrid');
+  const currencies = Object.keys(state.rates).filter(c => 
+    CONFIG.africanCurrencies.includes(c) || ['EUR','USD','GBP','TRY'].includes(c)
+  ).slice(0, 18);
+  
+  grid.innerHTML = currencies.map(c => {
+    const rate = state.rates[c];
+    if (!rate) return '';
+    const formatted = rate >= 1 ? rate.toFixed(4) : rate.toFixed(6);
+    return `<div class="rate-card">
+      <div class="flag">${safeText(CONFIG.currencyFlags[c]||'💱')}</div>
+      <div class="code">${safeText(c)}</div>
+      <div class="rate-value">${safeText(formatted)}</div>
+      <div class="rate-name">${safeText(CONFIG.currencyNames[c]||c)}</div>
+    </div>`;
+  }).join('');
+}
+
+function getRate(from, to) {
+  if (!state.rates) return 0;
+  const rFrom = state.rates[from] || (from === 'EUR' ? 1 : 0);
+  const rTo = state.rates[to] || (to === 'EUR' ? 1 : 0);
+  return rFrom > 0 ? rTo / rFrom : 0;
+}
+
+function calculateTransfer(amount, from, to) {
+  const rate = getRate(from, to);
+  const rateToEUR = getRate(from, 'EUR');
+  const amountEUR = amount * (rateToEUR || 0);
+  let feeEUR = amountEUR * (CONFIG.feePercent / 100);
+  if (feeEUR < 0.50) feeEUR = 0.50;
+  const feeSource = from === 'EUR' ? feeEUR : feeEUR / (getRate('EUR', from) || 1);
+  const netAmount = amount - feeSource;
+  const received = netAmount * rate;
+  
+  return {
+    rate,
+    feeSource: Math.round(feeSource * 100) / 100,
+    feeEUR: Math.round(feeEUR * 100) / 100,
+    netAmount: Math.round(netAmount * 100) / 100,
+    received: Math.round(received * 100) / 100
+  };
+}
+
+// ============ HERO ============
+function heroSimulate() {
+  const amount = parseFloat(document.getElementById('heroAmount').value) || 0;
+  const from = document.getElementById('heroFrom').value;
+  const to = document.getElementById('heroTo').value;
+  
+  if (amount <= 0 || !state.rates) {
+    document.getElementById('heroResult').value = '';
+    document.getElementById('heroSimInfo').textContent = 'Entrez un montant valide';
+    return;
+  }
+  
+  const calc = calculateTransfer(amount, from, to);
+  document.getElementById('heroResult').value = `${calc.received.toLocaleString('fr-FR')} ${to}`;
+  document.getElementById('heroSimInfo').innerHTML = 
+    `Taux: <span class="accent">1 ${from} = ${calc.rate.toFixed(6)} ${to}</span> · ` +
+    `Le bénéficiaire reçoit: <span class="accent">${calc.received.toLocaleString('fr-FR')} ${to}</span>`;
+}
+
+// ============ CALCULATOR ============
+function calculateFull() {
+  const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
+  const from = document.getElementById('calcFrom').value;
+  const to = document.getElementById('calcTo').value;
+  const resultDiv = document.getElementById('calcResult');
+  
+  if (amount <= 0 || !state.rates) {
+    showToast('Veuillez entrer un montant valide', 'error');
+    return;
+  }
+  
+  const calc = calculateTransfer(amount, from, to);
+  const flagFrom = CONFIG.currencyFlags[from] || '💱';
+  const flagTo = CONFIG.currencyFlags[to] || '💱';
+  
+  resultDiv.style.display = 'block';
+  resultDiv.innerHTML = `
+    <div class="calc-success">
+      <div style="text-align:center;font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--primary)">
+        ${flagFrom} ${from} → ${flagTo} ${to}
+      </div>
+      <div class="calc-flow">
+        <div class="calc-box">
+          <div class="amount">${amount.toLocaleString('fr-FR')}</div>
+          <div class="currency">${from} envoyés</div>
+        </div>
+        <div class="calc-arrow">→</div>
+        <div class="calc-box">
+          <div class="amount">${calc.received.toLocaleString('fr-FR')}</div>
+          <div class="currency">${to} reçus</div>
+        </div>
+      </div>
+      <div class="calc-details">
+        <div class="detail-row">
+          <span class="label">Taux de change</span>
+          <span class="value highlight">1 ${from} = ${calc.rate.toFixed(6)} ${to}</span>
+        </div>
+        <div class="detail-row" style="border-bottom:none">
+          <span class="label">Frais</span>
+          <span class="value" style="color:var(--text-secondary)">Inclus dans le taux</span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn btn-primary" onclick="openModal('register')">Créer un compte et transférer →</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============ AUTH ============
+function openModal(tab) {
+  document.getElementById('authModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  switchAuthTab(tab);
+}
+
+function closeModal() {
+  document.getElementById('authModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById(`${tab}Form`).classList.add('active');
+  document.getElementById('loginError').style.display = 'none';
+  document.getElementById('registerError').style.display = 'none';
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const country = document.getElementById('regCountry').value;
+  const city = document.getElementById('regCity').value.trim();
+  const address = document.getElementById('regAddress').value.trim();
+  const zip = document.getElementById('regZip').value.trim();
+  const idDoc = document.getElementById('regID').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+  const errorEl = document.getElementById('registerError');
+  
+  if (password !== passwordConfirm) {
+    errorEl.textContent = 'Les mots de passe ne correspondent pas';
+    errorEl.style.display = 'block';
+    return;
+  }
+  
+  if (state.users.find(u => u.email === email)) {
+    errorEl.textContent = 'Cet email est déjà utilisé';
+    errorEl.style.display = 'block';
+    return;
+  }
+  
+  const user = {
+    id: 'USR' + Date.now().toString(36).toUpperCase(),
+    name, email, phone, country, city, address, zip,
+    idDoc: idDoc,
+    password: btoa(password),
+    balance: { EUR: 0, TRY: 0, XOF: 0, NGN: 0, KES: 0, GHS: 0 },
+    createdAt: new Date().toISOString()
+  };
+  
+  state.users.push(user);
+  localStorage.setItem('mt_users', btoa(JSON.stringify(state.users)));
+  
+  state.user = user;
+  saveSession();
+  updateAuthUI();
+  closeModal();
+  document.getElementById('dashboard').style.display = 'block';
+  updateDashboard();
+  showToast('✅ Compte créé avec succès !', 'success');
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const errorEl = document.getElementById('loginError');
+  
+  if (email === CONFIG.adminEmail && password === CONFIG.adminPassword) {
+    state.user = { id: 'ADMIN', name: 'Administrateur', email: CONFIG.adminEmail, role: 'admin' };
+    saveSession();
+    updateAuthUI();
+    closeModal();
+    document.getElementById('adminPanel').style.display = 'block';
+    updateAdminPanel();
+    showToast('🔐 Connecté en tant qu\'administrateur', 'success');
+    return;
+  }
+  
+  const found = state.users.find(u => u.email === email && btoa(password) === u.password);
+  if (found) {
+    state.user = found;
+    saveSession();
+    updateAuthUI();
+    closeModal();
+    document.getElementById('dashboard').style.display = 'block';
+    updateDashboard();
+    showToast('✅ Connecté avec succès !', 'success');
+  } else {
+    errorEl.textContent = 'Email ou mot de passe incorrect';
+    errorEl.style.display = 'block';
+  }
+}
+
+function logout() {
+  state.user = null;
+  localStorage.removeItem('mt_session');
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('adminPanel').style.display = 'none';
+  updateAuthUI();
+  showToast('👋 Déconnecté', 'info');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function saveSession() {
+  const data = {
+    user: state.user,
+    transfers: state.transfers,
+    checksum: btoa(JSON.stringify(state.user || '') + '|' + JSON.stringify(state.transfers || ''))
+  };
+  localStorage.setItem('mt_session', btoa(JSON.stringify(data)));
+}
+
+function updateAuthUI() {
+  if (state.user) {
+    document.querySelector('.nav-actions .btn-outline').style.display = 'none';
+    document.querySelector('.nav-actions .btn-primary').style.display = 'none';
+    document.getElementById('userBadge').style.display = 'flex';
+    document.getElementById('userName').textContent = state.user.name;
+    document.getElementById('userAvatar').textContent = state.user.name.charAt(0).toUpperCase();
+    document.getElementById('dashUserName').textContent = `👤 ${state.user.name}`;
+  } else {
+    document.querySelector('.nav-actions .btn-outline').style.display = '';
+    document.querySelector('.nav-actions .btn-primary').style.display = '';
+    document.getElementById('userBadge').style.display = 'none';
+  }
+}
+
+// ============ DASHBOARD ============
+function showDashboard() {
+  document.getElementById('adminPanel').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  updateDashboard();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeMobileMenu();
+}
+
+function updateDashboard() {
+  if (!state.user) return;
+  document.getElementById('sendSenderName').value = state.user.name || '';
+  document.getElementById('sendSenderPhone').value = state.user.phone || '';
+  document.getElementById('sendSenderEmail').value = state.user.email || '';
+  document.getElementById('sendSenderID').value = state.user.idDoc || '';
+  updateWallet();
+  updateHistory();
+}
+
+function updateWallet() {
+  const grid = document.getElementById('walletGrid');
+  if (!state.user.balance) {
+    grid.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px">Portefeuille non disponible</div>';
+    return;
+  }
+  grid.innerHTML = Object.keys(state.user.balance).map(curr => {
+    const bal = state.user.balance[curr];
+    const flag = CONFIG.currencyFlags[curr] || '💱';
+    const zeroClass = bal <= 0 ? 'zero' : '';
+    return `<div class="wallet-item">
+      <div class="curr">${flag} ${curr}</div>
+      <div class="bal ${zeroClass}">${bal.toLocaleString('fr-FR')}</div>
+    </div>`;
+  }).join('');
+}
+
+function updateHistory() {
+  const tbody = document.getElementById('historyBody');
+  const userTransfers = state.transfers.filter(t => t.userId === state.user.id);
+  if (userTransfers.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-secondary);padding:30px">Aucun transfert pour le moment</td></tr>';
+    return;
+  }
+  tbody.innerHTML = userTransfers.sort((a,b) => new Date(b.date) - new Date(a.date)).map(t => {
+    const statusLabels = { pending:'⏳ En attente', processing:'🔄 En cours', completed:'✅ Complété', failed:'❌ Échoué' };
+    return `<tr>
+      <td>${new Date(t.date).toLocaleDateString('fr-FR')}</td>
+      <td style="font-family:monospace;font-size:0.8rem">${safeText(t.id)}</td>
+      <td>${safeText(t.from)} → ${safeText(t.to)}</td>
+      <td>${t.amount.toLocaleString('fr-FR')} ${safeText(t.from)}</td>
+      <td>${safeText(t.recipient)}</td>
+      <td>${safeText(t.country)}</td>
+      <td><span class="status-badge status-${t.status}">${statusLabels[t.status] || t.status}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function depositDemo() {
+  if (!state.user) return;
+  state.user.balance.EUR = (state.user.balance.EUR || 0) + 1000;
+  state.user.balance.TRY = (state.user.balance.TRY || 0) + 30000;
+  saveSession();
+  const idx = state.users.findIndex(u => u.id === state.user.id);
+  if (idx !== -1) state.users[idx] = state.user;
+  localStorage.setItem('mt_users', btoa(JSON.stringify(state.users)));
+  updateWallet();
+  showToast('💰 1 000 € et 30 000 TRY ajoutés à votre portefeuille test', 'success');
+}
+
+// ============ TRANSFERT ============
+function handleTransfer(e) {
+  e.preventDefault();
+  
+  if (!state.user) {
+    showToast('Veuillez vous connecter', 'error');
+    return;
+  }
+  
+  const senderName = document.getElementById('sendSenderName').value.trim();
+  const senderPhone = document.getElementById('sendSenderPhone').value.trim();
+  const senderEmail = document.getElementById('sendSenderEmail').value.trim();
+  const senderID = document.getElementById('sendSenderID').value.trim();
+  const recipient = document.getElementById('sendRecipient').value.trim();
+  const phone = document.getElementById('sendPhone').value.trim();
+  const benefEmail = document.getElementById('sendBenefEmail').value.trim();
+  const benefID = document.getElementById('sendBenefID').value.trim();
+  const country = document.getElementById('sendCountry').value;
+  const city = document.getElementById('sendBenefCity').value.trim();
+  const benefAddress = document.getElementById('sendBenefAddress').value.trim();
+  const bank = document.getElementById('sendBank').value.trim();
+  const bankAccount = document.getElementById('sendBankAccount').value.trim();
+  const swift = document.getElementById('sendSwift').value.trim();
+  const accountHolder = document.getElementById('sendAccountHolder').value.trim() || recipient;
+  const amount = parseFloat(document.getElementById('sendAmount').value);
+  const from = document.getElementById('sendFrom').value;
+  const to = document.getElementById('sendTo').value;
+  
+  if (!recipient || !phone || !senderName || !bank || !bankAccount) {
+    showToast('Veuillez remplir tous les champs obligatoires (expéditeur, bénéficiaire, coordonnées bancaires)', 'error');
+    return;
+  }
+  
+  if (amount <= 0) { showToast('Montant invalide', 'error'); return; }
+  if (from === to) { showToast('Les devises doivent être différentes', 'error'); return; }
+  if (state.user.balance && (state.user.balance[from] || 0) < amount) {
+    showToast(`Solde insuffisant en ${from}`, 'error');
+    return;
+  }
+  
+  const calc = calculateTransfer(amount, from, to);
+  const txID = 'MT' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substr(2,4).toUpperCase();
+  
+  const transfer = {
+    id: txID,
+    userId: state.user.id,
+    date: new Date().toISOString(),
+    senderName, senderPhone, senderEmail, senderID,
+    amount, from, to,
+    rate: calc.rate,
+    fee: calc.feeSource,
+    feeEUR: calc.feeEUR,
+    received: calc.received,
+    recipient, phone, benefEmail, benefID,
+    country, city, benefAddress,
+    bank, bankAccount, swift, accountHolder,
+    status: 'pending'
+  };
+  
+  state.transfers.push(transfer);
+  
+  if (state.user.balance) {
+    state.user.balance[from] = (state.user.balance[from] || 0) - amount;
+  }
+  
+  saveSession();
+  const idx = state.users.findIndex(u => u.id === state.user.id);
+  if (idx !== -1) { state.users[idx] = state.user; localStorage.setItem('mt_users', btoa(JSON.stringify(state.users))); }
+  
+  updateDashboard();
+  
+  const previewDiv = document.getElementById('sendPreview');
+  const countryNames = {
+    CI:'🇨🇮 Côte d\'Ivoire', SN:'🇸🇳 Sénégal', BJ:'🇧🇯 Bénin', ML:'🇲🇱 Mali',
+    NE:'🇳🇪 Niger', BF:'🇧🇫 Burkina Faso', TG:'🇹🇬 Togo', CM:'🇨🇲 Cameroun',
+    KE:'🇰🇪 Kenya', NG:'🇳🇬 Nigeria', GH:'🇬🇭 Ghana', MA:'🇲🇦 Maroc',
+    TN:'🇹🇳 Tunisie', DZ:'🇩🇿 Algérie', ZA:'🇿🇦 Afrique du Sud', TR:'🇹🇷 Turquie',
+    FR:'🇫🇷 France', DE:'🇩🇪 Allemagne', IT:'🇮🇹 Italie', ES:'🇪🇸 Espagne',
+    BE:'🇧🇪 Belgique', NL:'🇳🇱 Pays-Bas'
+  };
+  
+  previewDiv.style.display = 'block';
+  previewDiv.innerHTML = `
+    <div style="font-weight:700;font-size:1.05rem;margin-bottom:12px;color:var(--secondary)">✅ Demande enregistrée !</div>
+    <div style="font-size:0.9rem;margin-bottom:4px">📋 Réf: <strong>${txID}</strong></div>
+    <div style="font-size:0.9rem;margin-bottom:4px">💵 ${amount.toLocaleString('fr-FR')} ${from} → ${calc.received.toLocaleString('fr-FR')} ${to}</div>
+    <div style="font-size:0.9rem;margin-bottom:4px">👤 Bénéficiaire: <strong>${safeText(recipient)}</strong> — ${safeText(phone)}</div>
+    <div style="font-size:0.9rem;margin-bottom:4px">🌍 ${countryNames[country] || country} — ${safeText(city)}</div>
+    <div style="font-size:0.9rem;margin-bottom:4px">🏦 ${safeText(bank)} — ${safeText(bankAccount)}</div>
+    <div style="font-size:0.9rem;margin-bottom:12px">💳 Titulaire: ${safeText(accountHolder)}</div>
+    
+    <div style="background:#e8f5e9;border-radius:10px;padding:16px;text-align:center;margin-bottom:4px">
+      <div style="font-size:0.9rem;margin-bottom:10px;font-weight:500">
+        📱 Cliquez pour envoyer la demande à notre équipe WhatsApp :
+      </div>
+      <a href="${generateWhatsAppLink(transfer)}" target="_blank" class="btn btn-whatsapp btn-lg" style="font-size:1rem;padding:14px 32px">
+        💬 Envoyer la demande sur WhatsApp
+      </a>
+      <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:10px">
+        👆 Un clic et toutes les infos sont envoyées
+      </div>
+    </div>
+  `;
+  
+  document.getElementById('submitTransferBtn').textContent = '✅ Demande envoyée — Voir WhatsApp';
+  document.getElementById('submitTransferBtn').disabled = true;
+  document.getElementById('submitTransferBtn').style.opacity = '0.7';
+  
+  showToast('✅ Demande enregistrée ! Cliquez sur WhatsApp pour finaliser.', 'success');
+  
+  setTimeout(() => {
+    window.open(generateWhatsAppLink(transfer), '_blank');
+  }, 2000);
+}
+
+// ============ GÉNÉRATION DU MESSAGE WHATSAPP (OPTIMISÉ POUR TOI) ============
+function generateWhatsAppLink(transfer) {
+  const adminPhone = state.adminSettings.whatsapp.replace(/[^0-9]/g, '');
+  const lang = state.adminSettings.lang || 'fr';
+  
+  const countryNames = {
+    CI:'Côte d\'Ivoire', SN:'Sénégal', BJ:'Bénin', ML:'Mali',
+    NE:'Niger', BF:'Burkina Faso', TG:'Togo', CM:'Cameroun',
+    KE:'Kenya', NG:'Nigeria', GH:'Ghana', MA:'Maroc',
+    TN:'Tunisie', DZ:'Algérie', ZA:'Afrique du Sud', TR:'Turquie',
+    FR:'France', DE:'Allemagne', IT:'Italie', ES:'Espagne',
+    BE:'Belgique', NL:'Pays-Bas'
+  };
+  
+  // Construction du message ultra-complet pour toi
+  let msg = '';
+  
+  if (lang === 'fr') {
+    msg = `🟢 *NOUVEAU TRANSFERT — MultiTransfer* 🟢\n\n` +
+      `━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `*📋 RÉFÉRENCE :* ${transfer.id}\n` +
+      `*📅 DATE :* ${new Date(transfer.date).toLocaleString('fr-FR')}\n` +
+      `━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+      
+      `*👤 EXPÉDITEUR (celui qui paie)*\n` +
+      `┌─────────────────────────\n` +
+      `│ Nom : ${transfer.senderName}\n` +
+      `│ Tél : ${transfer.senderPhone}\n` +
+      `│ Email : ${transfer.senderEmail}\n` +
+      `│ Pièce ID : ${transfer.senderID}\n` +
+      `└─────────────────────────\n\n` +
+      
+      `*🎯 BÉNÉFICIAIRE (celui qui reçoit)*\n` +
+      `┌─────────────────────────\n` +
+      `│ Nom : ${transfer.recipient}\n` +
+      `│ Tél : ${transfer.phone}\n` +
+      `│ Email : ${transfer.benefEmail || 'Non renseigné'}\n` +
+      `│ Pièce ID : ${transfer.benefID || 'Non renseignée'}\n` +
+      `│ Pays : ${countryNames[transfer.country] || transfer.country}\n` +
+      `│ Ville : ${transfer.city}\n` +
+      `│ Adresse : ${transfer.benefAddress}\n` +
+      `└─────────────────────────\n\n` +
+      
+      `*💵 DÉTAILS DU TRANSFERT*\n` +
+      `┌─────────────────────────\n` +
+      `│ Montant envoyé : ${transfer.amount.toLocaleString('fr-FR')} ${transfer.from}\n` +
+      `│ Taux appliqué : 1 ${transfer.from} = ${transfer.rate.toFixed(6)} ${transfer.to}\n` +
+      `│ Montant reçu par le bénéf. : ${transfer.received.toLocaleString('fr-FR')} ${transfer.to}\n` +
+      `└─────────────────────────\n\n` +
+      
+      `*💰 MA COMMISSION (5% — INVISIBLE)*\n` +
+      `┌─────────────────────────\n` +
+      `│ 💵 ${transfer.fee.toLocaleString('fr-FR')} ${transfer.from}\n` +
+      `│ 💶 ${transfer.feeEUR.toFixed(2)} €\n` +
+      `└─────────────────────────\n\n` +
+      
+      `*🏦 COORDONNÉES BANCAIRES POUR LE VIREMENT*\n` +
+      `┌─────────────────────────\n` +
+      `│ Banque : ${transfer.bank}\n` +
+      `│ IBAN/Compte : ${transfer.bankAccount}\n` +
+      `│ SWIFT/BIC : ${transfer.swift || 'Non fourni'}\n` +
+      `│ Titulaire : ${transfer.accountHolder}\n` +
+      `│ Motif à indiquer : \"Transfert ${transfer.id}\"\n` +
+      `└─────────────────────────\n\n` +
+      
+      `━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `*⏳ Statut : EN ATTENTE DE VIREMENT*\n` +
+      `━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+      `*✅ Instructions pour toi :*\n` +
+      `1️⃣ Copie l'IBAN ci-dessus\n` +
+      `2️⃣ Fais le virement depuis ton app bancaire\n` +
+      `3️⃣ Déduis ta commission de 5%\n` +
+      `4️⃣ Marque \"Complété\" sur le panel admin\n\n` +
+      `Merci ! 🙏`;
+      
+  } else if (lang === 'en') {
+    msg = `🟢 *NEW TRANSFER — MultiTransfer* 🟢\n\n` +
+      `━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `*📋 REFERENCE :* ${transfer.id}\n` +
+      `*📅 DATE :* ${new Date(transfer.date).toLocaleString('en-US')}\n` +
+      `━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+      
+      `*👤 SENDER*\n` +
+      `│ Name: ${transfer.senderName}\n` +
+      `│ Phone: ${transfer.senderPhone}\n` +
+      `│ Email: ${transfer.senderEmail}\n` +
+      `│ ID: ${transfer.senderID}\n\n` +
+      
+      `*🎯 BENEFICIARY*\n` +
+      `│ Name: ${transfer.recipient}\n` +
+      `│ Phone: ${transfer.phone}\n` +
+      `│ Email: ${transfer.benefEmail || 'N/A'}\n` +
+      `│ ID: ${transfer.benefID || 'N/A'}\n` +
+      `│ Country: ${countryNames[transfer.country] || transfer.country}\n` +
+      `│ City: ${transfer.city}\n` +
+      `│ Address: ${transfer.benefAddress}\n\n` +
+      
+      `*💵 TRANSFER DETAILS*\n` +
+      `│ Amount sent: ${transfer.amount.toLocaleString('en-US')} ${transfer.from}\n` +
+      `│ Rate: 1 ${transfer.from} = ${transfer.rate.toFixed(6)} ${transfer.to}\n` +
+      `│ Beneficiary receives: ${transfer.received.toLocaleString('en-US')} ${transfer.to}\n\n` +
+      
+      `*💰 MY FEE (5% — HIDDEN)*\n` +
+      `│ ${transfer.fee.toLocaleString('en-US')} ${transfer.from}\n` +
+      `│ ${transfer.feeEUR.toFixed(2)} €\n\n` +
+      
+      `*🏦 BANK DETAILS FOR TRANSFER*\n` +
+      `│ Bank: ${transfer.bank}\n` +
+      `│ IBAN/Account: ${transfer.bankAccount}\n` +
+      `│ SWIFT/BIC: ${transfer.swift || 'N/A'}\n` +
+      `│ Holder: ${transfer.accountHolder}\n` +
+      `│ Reference: \"Transfer ${transfer.id}\"\n\n` +
+      
+      `━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `*⏳ Status: PENDING*\n` +
+      `━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `Please process 🙏`;
+  } else {
+    msg = `🟢 *تحويل جديد — MultiTransfer* 🟢\n\n` +
+      `━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `*📋 المرجع :* ${transfer.id}\n` +
+      `*📅 التاريخ :* ${new Date(transfer.date).toLocaleString('ar-SA')}\n` +
+      `━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+      
+      `*👤 المرسل*\n` +
+      `│ الاسم: ${transfer.senderName}\n` +
+      `│ الهاتف: ${transfer.senderPhone}\n` +
+      `│ البريد: ${transfer.senderEmail}\n` +
+      `│ الهوية: ${transfer.senderID}\n\n` +
+      
+      `*🎯 المستفيد*\n` +
+      `│ الاسم: ${transfer.recipient}\n` +
+      `│ الهاتف: ${transfer.phone}\n` +
+      `│ البريد: ${transfer.benefEmail || 'غير مقدم'}\n` +
+      `│ الهوية: ${transfer.benefID || 'غير مقدم'}\n` +
+      `│ الدولة: ${countryNames[transfer.country] || transfer.country}\n` +
+      `│ المدينة: ${transfer.city}\n` +
+      `│ العنوان: ${transfer.benefAddress}\n\n` +
+      
+      `*💵 تفاصيل التحويل*\n` +
+      `│ المبلغ المرسل: ${transfer.amount.toLocaleString()} ${transfer.from}\n` +
+      `│ السعر: 1 ${transfer.from} = ${transfer.rate.toFixed(6)} ${transfer.to}\n` +
+      `│ المستفيد يستلم: ${transfer.received.toLocaleString()} ${transfer.to}\n\n` +
+      
+      `*💰 عمولتي (5% — مخفية)*\n` +
+      `│ ${transfer.fee.toLocaleString()} ${transfer.from}\n` +
+      `│ ${transfer.feeEUR.toFixed(2)} €\n\n` +
+      
+      `*🏦 التفاصيل المصرفية*\n` +
+      `│ البنك: ${transfer.bank}\n` +
+      `│ IBAN/الحساب: ${transfer.bankAccount}\n` +
+      `│ SWIFT/BIC: ${transfer.swift || 'غير متوفر'}\n` +
+      `│ صاحب الحساب: ${transfer.accountHolder}\n` +
+      `│ المرجع: \"تحويل ${transfer.id}\"\n\n` +
+      
+      `━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `*⏳ الحالة: قيد الانتظار*\n` +
+      `━━━━━━━━━━━━━━━━━━━━━━\n` +
+      `يرجى المعالجة 🙏`;
+  }
+  
+  return `https://wa.me/${adminPhone}?text=${encodeURIComponent(msg)}`;
+}
+
+// ============ ADMIN ============
+function updateAdminPanel() {
+  document.getElementById('adminGreeting').textContent = `👤 Administrateur`;
+  
+  const total = state.transfers.length;
+  const pending = state.transfers.filter(t => t.status === 'pending');
+  const totalRevenue = state.transfers.reduce((sum, t) => sum + (t.feeEUR || 0), 0);
+  
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statPending').textContent = pending.length;
+  document.getElementById('statRevenue').textContent = totalRevenue.toFixed(2) + ' €';
+  document.getElementById('statUsers').textContent = state.users.length;
+  
+  const container = document.getElementById('pendingTransfers');
+  
+  if (pending.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:30px">✅ Aucune transaction en attente</div>';
+    return;
+  }
+  
+  container.innerHTML = pending.sort((a,b) => new Date(b.date) - new Date(a.date)).map(t => `
+    <div class="pending-card">
+      <div class="p-header">
+        <span class="p-id">📋 ${t.id}</span>
+        <span class="status-badge status-pending">⏳ En attente</span>
+      </div>
+      <div class="p-details">
+        <div><strong>Date:</strong> ${new Date(t.date).toLocaleString('fr-FR')}</div>
+        <div><strong>Expéditeur:</strong> ${safeText(t.senderName)} — ${safeText(t.senderPhone)}</div>
+        <div><strong>Bénéficiaire:</strong> ${safeText(t.recipient)} — ${safeText(t.phone)}</div>
+        <div><strong>Montant:</strong> ${t.amount.toLocaleString('fr-FR')} ${t.from} → ${t.received.toLocaleString('fr-FR')} ${t.to}</div>
+        <div><strong>💰 Ta commission:</strong> <span style="color:var(--secondary);font-weight:700">${t.fee.toLocaleString('fr-FR')} ${t.from} (${t.feeEUR.toFixed(2)} €)</span></div>
+        <div><strong>🏦 Banque:</strong> ${safeText(t.bank)} — ${safeText(t.bankAccount)}</div>
+        <div><strong>💳 Titulaire:</strong> ${safeText(t.accountHolder)}</div>
+        ${t.swift ? `<div><strong>SWIFT:</strong> ${safeText(t.swift)}</div>` : ''}
+      </div>
+      <div class="p-actions">
+        <a href="${generateWhatsAppLink(t)}" target="_blank" class="btn btn-whatsapp btn-sm">💬 Voir sur WhatsApp</a>
+        <button class="btn btn-success btn-sm" onclick="markCompleted('${t.id}')">✅ Virement effectué</button>
+        <button class="btn btn-danger btn-sm" onclick="markFailed('${t.id}')">❌ Annuler</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function markCompleted(id) {
+  const t = state.transfers.find(t => t.id === id);
+  if (t) {
+    t.status = 'completed';
+    saveSession();
+    updateAdminPanel();
+    showToast(`✅ Transfert ${id} marqué comme complété — ${t.feeEUR.toFixed(2)} € gagnés`, 'success');
+  }
+}
+
+function markFailed(id) {
+  const t = state.transfers.find(t => t.id === id);
+  if (t) {
+    t.status = 'failed';
+    const user = state.users.find(u => u.id === t.userId);
+    if (user && user.balance) {
+      user.balance[t.from] = (user.balance[t.from] || 0) + t.amount;
+    }
+    saveSession();
+    localStorage.setItem('mt_users', btoa(JSON.stringify(state.users)));
+    updateAdminPanel();
+    showToast(`❌ Transfert ${id} annulé et remboursé`, 'error');
+  }
+}
+
+function saveAdminSettings() {
+  const wa = document.getElementById('adminWhatsApp').value.trim();
+  const lang = document.getElementById('whatsappLang').value;
+  state.adminSettings.whatsapp = wa;
+  state.adminSettings.lang = lang;
+  localStorage.setItem('mt_admin_settings', btoa(JSON.stringify(state.adminSettings)));
+  showToast('💾 Paramètres WhatsApp sauvegardés', 'success');
+}
+
+function testWhatsApp() {
+  const testTransfer = {
+    id: 'TEST-' + Date.now(),
+    senderName: 'Jean Martin (TEST)',
+    senderPhone: '+33601020304',
+    senderEmail: 'jean.test@email.com',
+    senderID: 'CNI 123456 TEST',
+    amount: 500,
+    from: 'EUR',
+    to: 'XOF',
+    rate: 655.957,
+    fee: 2.50,
+    feeEUR: 2.50,
+    received: 326250,
+    recipient: 'Amadou Koné (TEST)',
+    phone: '+2250102030405',
+    benefEmail: 'amadou.test@email.com',
+    benefID: 'Passeport AB123456 TEST',
+    country: 'CI',
+    city: 'Abidjan',
+    benefAddress: 'Cocody, Rue des Jardins, 01 BP 1234',
+    bank: 'Société Générale CI',
+    bankAccount: 'FR76 3000 4001 0500 0000 0000 079',
+    swift: 'SOGEFRPP',
+    accountHolder: 'Amadou Koné',
+    date: new Date().toISOString()
+  };
+  window.open(generateWhatsAppLink(testTransfer), '_blank');
+  showToast('🔍 Test WhatsApp ouvert — vérifie que tu reçois bien le message', 'info');
+}
+
+// ============ TOAST ============
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const icons = { success:'✅', error:'❌', info:'ℹ️' };
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="toast-icon">${icons[type]||'ℹ️'}</span><span>${safeText(message)}</span><button class="toast-close" onclick="this.parentElement.remove()">✕</button><div class="toast-progress"></div>`;
+  container.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add('show'));
+  setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 5000);
+}
+
+// ============ UI HELPERS ============
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function toggleMobileMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+function closeMobileMenu() { document.getElementById('navLinks').classList.remove('open'); }
+</script>
+</body>
+</html>
